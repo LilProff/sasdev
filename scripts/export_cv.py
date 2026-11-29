@@ -18,10 +18,17 @@ CV_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "Samuel_Shola
 SITE_URL = "https://samuel.sastech.com.ng/"
 
 # This site sits on a Sastech subdomain, so client systems stay anonymous here.
-PUBLIC_NAMES = {
-    "Kamilight Global Logistics: AI CRM and WhatsApp Automation":
-        "Logistics CRM and WhatsApp automation",
+# Matched by what the project is, so this public file never names the client.
+ANON_SUFFIXES = {
+    ": AI CRM and WhatsApp Automation": "Logistics CRM and WhatsApp automation",
 }
+
+
+def public_name(name: str) -> str:
+    for suffix, label in ANON_SUFFIXES.items():
+        if name.endswith(suffix):
+            return label
+    return name
 
 PHONE = re.compile(r"^\+?\d[\d\s]{7,}$")
 
@@ -48,7 +55,7 @@ def main():
     links = [(l, h) for l, h in cv.LINKS if "sasdev" not in h]
 
     projects = [
-        {**p, "name": PUBLIC_NAMES.get(p["name"], p["name"]),
+        {**p, "name": public_name(p["name"]),
          "link": {"label": p["link"][0], "url": p["link"][1]} if p["link"] else None}
         for p in cv.PROJECTS
     ]
@@ -83,7 +90,7 @@ def main():
     build = load(CV_DIR, "build_cv")
     build.CONTACT = contact
     build.LINKS = links + [("Portfolio: " + SITE_URL.split("//")[1].rstrip("/"), SITE_URL)]
-    build.PROJECTS = [{**p, "name": PUBLIC_NAMES.get(p["name"], p["name"])} for p in cv.PROJECTS]
+    build.PROJECTS = [{**p, "name": public_name(p["name"])} for p in cv.PROJECTS]
     pub = ROOT / "public"
     pub.mkdir(exist_ok=True)
     html_path = ROOT / "scripts" / ".cv_public.html"

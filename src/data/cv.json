@@ -1,0 +1,375 @@
+{
+  "name": "Samuel Ayomide Sholarin",
+  "headline": "AI Systems Engineer | Full-Stack Developer | Automation Engineer",
+  "summary": "AI systems engineer and full-stack developer who builds the software a business runs on: ERPs, driver apps, payment and maintenance systems, AI assistants and WhatsApp automation. Lead builder of every internal tool at Trucksoft Limited, a Lagos logistics company, from the database and API to deployment. Over 20 systems, products and features shipped to production across logistics, retail, fintech and professional services. First Class BSc in Computer Science and a qualified accounting technician (AAT), so I build with the business numbers in mind.",
+  "location": "Lagos, Nigeria",
+  "email": "ayomidesholarin13@gmail.com",
+  "links": [
+    {
+      "label": "linkedin.com/in/samuel-sholarin",
+      "url": "https://www.linkedin.com/in/samuel-sholarin"
+    },
+    {
+      "label": "github.com/LilProff",
+      "url": "https://github.com/LilProff"
+    }
+  ],
+  "expertise": [
+    "AI Agents and LLM Applications",
+    "Workflow Automation",
+    "ERP and Internal Tools",
+    "Full-Stack Web and Mobile",
+    "API and Database Design",
+    "Systems Integration",
+    "Deployment and DevOps",
+    "Data Analytics"
+  ],
+  "experience": [
+    {
+      "title": "IT Systems Developer and AI Engineer (Lead Builder)",
+      "org": "Trucksoft Limited",
+      "where": "Lagos, Nigeria",
+      "dates": "Dec 2024 – Present",
+      "bullets": [
+        "Lead builder across all of the company's internal software, owning design, database, code, deployment and support, and working directly with operations, maintenance, HR and finance teams.",
+        "Built the logistics ERP (React, TypeScript) and its FastAPI and PostgreSQL backend: trips, fleet, fuel, drivers, safety, tyres, maintenance, HR and finance in one system, with JWT login and department-based access.",
+        "Built AgentDesk, the AI assistant inside the ERP that lets staff ask operations questions and run tasks in plain language, plus an MCP tool server that gives AI agents controlled access to company data.",
+        "Shipped the driver app (PWA) that records trip stages, inspections, fuel, loading and delivery from the road, replacing phone-call updates to the office.",
+        "Built AxleTIQ for fleet maintenance (Next.js, Prisma), PayFlow for automated operational payments, ProjectHub for project and task tracking, the Staff Portal, and Recruitment and Forms apps (Supabase with row-level security and encryption).",
+        "Replaced spreadsheet workflows with automated Google Sheets to database sync, and run every app in production with Docker, Caddy, GitHub Actions and container images.",
+        "Result: saved staff hours every week and cut operating costs by replacing paper, phone calls and scattered spreadsheets with one connected system that leadership can see in real time."
+      ]
+    },
+    {
+      "title": "AI Engineer",
+      "org": "Ndara.ai",
+      "where": "Remote",
+      "dates": "Aug 2026 – Present",
+      "bullets": [
+        "Build AI conversation flows that handle customer support and sales on WhatsApp for African businesses.",
+        "Automate product, price and availability replies, and follow-ups that recover stalled sales."
+      ]
+    },
+    {
+      "title": "AI Engineer",
+      "org": "Pocketwise",
+      "where": "Remote",
+      "dates": "Jan 2026 – Present",
+      "bullets": [
+        "Build AI features for a personal finance platform: spend analysis, automated financial insights and a conversational interface for questions about money.",
+        "Design backend modules and automation for user onboarding, notifications and data ingestion."
+      ]
+    },
+    {
+      "title": "Full-Stack Engineer",
+      "org": "Erlivus",
+      "where": "Remote",
+      "dates": "May 2025 – Dec 2025",
+      "bullets": [
+        "Built backend services, APIs and responsive React front ends for client SaaS products.",
+        "Implemented authentication, third-party API integrations and data models, from architecture to deployment."
+      ]
+    },
+    {
+      "title": "Generative AI Prompt Engineer and Researcher",
+      "org": "Adroit Advisors",
+      "where": "Remote",
+      "dates": "2023 – 2024",
+      "bullets": [
+        "Designed and tested prompt templates for creative and technical content workflows.",
+        "Researched topics and wrote content for the firm's publications."
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "title": "Graphics Designer",
+      "org": "ICAN Mowe and District Society",
+      "dates": "2024"
+    },
+    {
+      "title": "IT Support Intern",
+      "org": "Chartered Institute of Taxation of Nigeria (CITN)",
+      "dates": "2022 – 2023"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Logistics CRM and WhatsApp automation",
+      "tag": "Client system",
+      "text": "Customer CRM with lifecycle stages, segments, WhatsApp campaigns with consent tracking, win-back automations for dormant customers and an AI layer for follow-ups. Saved the team hours of manual follow-up and cut the cost of chasing leads by hand.",
+      "stack": "n8n, WhatsApp, Telegram, Apify, Apollo, Google Sheets, OpenRouter, Claude",
+      "link": null
+    },
+    {
+      "name": "RetailFlow OS",
+      "tag": "Client system",
+      "text": "Retail operating system for a gadget store: sales ledger synced to Google Sheets, storefront and order flow, an AI shopping assistant and courier logistics. Gave the owner one view of the business and took repeat customer questions off staff.",
+      "stack": "TypeScript, React, AI assistant",
+      "link": {
+        "label": "retail-flow-os.vercel.app",
+        "url": "https://retail-flow-os.vercel.app/"
+      }
+    },
+    {
+      "name": "Sabi Biz",
+      "tag": "Product",
+      "text": "AI bookkeeping assistant for small shops. Owners send sales and expenses in Pidgin or English (including amounts like \"250k\"); it records them and reports profit on request.",
+      "stack": "Python, Telegram and WhatsApp bots, LLMs",
+      "link": {
+        "label": "sabi-biz-web-zg9v.onrender.com",
+        "url": "https://sabi-biz-web-zg9v.onrender.com/"
+      }
+    },
+    {
+      "name": "GoalFlow AI",
+      "tag": "Product",
+      "text": "AI execution planner: 24-hour day planning around four pillars, adaptive goal timelines and Ryna, an AI accountability coach.",
+      "stack": "TypeScript, Next.js, LLMs",
+      "link": {
+        "label": "goal-flow-livid.vercel.app",
+        "url": "https://goal-flow-livid.vercel.app/"
+      }
+    },
+    {
+      "name": "Autonomous Cold Outreach Engine",
+      "tag": "Open source",
+      "text": "Outbound sales agent that discovers leads, researches them, drafts emails and follows up, running on free LLMs through a gateway with a paid OpenRouter fallback.",
+      "stack": "TypeScript, AI agents, OpenRouter",
+      "link": {
+        "label": "github.com/LilProff/autonomous-cold-outreach",
+        "url": "https://github.com/LilProff/autonomous-cold-outreach"
+      }
+    },
+    {
+      "name": "AI Personal Assistant (Windows MCP)",
+      "tag": "Personal",
+      "text": "Desktop AI assistant that manages files, apps and system tasks on Windows through the Model Context Protocol.",
+      "stack": "MCP, LLM agents, Python",
+      "link": null
+    },
+    {
+      "name": "Client websites",
+      "tag": "Web",
+      "text": "Animashaun Adetola and Co., Chartered Accountants (aaandcoprofessionals.com) and Craféx Creative (crafex-website.vercel.app): fast, search-ready business websites.",
+      "stack": "React, Next.js, SEO",
+      "link": null
+    }
+  ],
+  "hackathons": [
+    {
+      "name": "Outskill AI Engineering Global Hackathon",
+      "date": "Sep 2026"
+    },
+    {
+      "name": "Bolt AI Developer Global Hackathon",
+      "date": "May 2026"
+    }
+  ],
+  "skills": [
+    {
+      "group": "AI and LLMs",
+      "items": [
+        "AI agents",
+        "Model Context Protocol (MCP)",
+        "RAG",
+        "prompt engineering",
+        "OpenAI API",
+        "Claude API",
+        "OpenRouter",
+        "Gemini API",
+        "LangChain"
+      ]
+    },
+    {
+      "group": "Automation",
+      "items": [
+        "n8n",
+        "Make",
+        "Zapier",
+        "WhatsApp Business API",
+        "Telegram Bot API",
+        "Apify",
+        "Google Sheets API"
+      ]
+    },
+    {
+      "group": "Programming languages",
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "Dart",
+        "Java",
+        "MATLAB"
+      ]
+    },
+    {
+      "group": "Front end and mobile",
+      "items": [
+        "React",
+        "Next.js",
+        "Vite",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "Progressive Web Apps (PWA)",
+        "Flutter",
+        "React Native"
+      ]
+    },
+    {
+      "group": "Back end and databases",
+      "items": [
+        "FastAPI",
+        "Django",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "Prisma",
+        "Supabase",
+        "Redis",
+        "REST APIs"
+      ]
+    },
+    {
+      "group": "DevOps and tools",
+      "items": [
+        "Docker",
+        "GitHub Actions",
+        "Caddy",
+        "Vercel",
+        "Linux (WSL)",
+        "Git",
+        "VS Code",
+        "Android Studio",
+        "Google Colab"
+      ]
+    },
+    {
+      "group": "Data analytics",
+      "items": [
+        "Power BI",
+        "Excel (pivot tables)",
+        "pandas",
+        "data modelling",
+        "dashboards"
+      ]
+    },
+    {
+      "group": "Accounting",
+      "items": [
+        "Financial statements (profit or loss",
+        "financial position)",
+        "cash book",
+        "trial balance",
+        "general ledger",
+        "bookkeeping"
+      ]
+    },
+    {
+      "group": "Design",
+      "items": [
+        "Figma",
+        "CorelDRAW",
+        "Canva",
+        "Uizard"
+      ]
+    }
+  ],
+  "softSkills": [
+    "Leadership and ownership",
+    "Clear communication and interpersonal skills",
+    "Problem solving",
+    "Team collaboration",
+    "Fast, reliable delivery",
+    "Consistency, hard work and punctuality",
+    "Integrity and discipline",
+    "Teaching and mentoring"
+  ],
+  "education": [
+    {
+      "award": "BSc Computer Science, First Class Honours",
+      "school": "Dominion University, Ibadan",
+      "year": "2024"
+    },
+    {
+      "award": "Accounting Technician (AAT / ATSWA), all stages passed",
+      "school": "Institute of Chartered Accountants of Nigeria (ICAN)",
+      "year": "2024"
+    },
+    {
+      "award": "Joint Universities Preliminary Examinations Board (JUPEB)",
+      "school": "McPherson University",
+      "year": "2021"
+    },
+    {
+      "award": "Senior Secondary School Certificate (SSCE)",
+      "school": "Greater Access International School, Akute",
+      "year": "2020"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Large Language Models (LLMs), Transformers and GPT A-Z",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "Artificial Intelligence for Business",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "Python A-Z: Python for Data Science",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "Power BI A-Z: Hands-On Power BI Training for Data Science",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "Intro to Data Science",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "Advanced SQL: Mastering Data Management with MySQL",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "Data Analysis with Excel Pivot Tables",
+      "issuer": "SuperDataScience",
+      "date": "Oct 2024"
+    },
+    {
+      "name": "SQL Intermediate",
+      "issuer": "Sololearn",
+      "date": "Mar 2023"
+    },
+    {
+      "name": "SQL",
+      "issuer": "Sololearn",
+      "date": "Mar 2023"
+    },
+    {
+      "name": "Introduction to HTML",
+      "issuer": "Sololearn",
+      "date": "Mar 2023"
+    }
+  ],
+  "additional": [
+    {
+      "label": "Teaching",
+      "text": "Tutor in programming: Python, Java, Dart, JavaScript and MATLAB."
+    },
+    {
+      "label": "Interests",
+      "text": "Reading, writing, research, teaching, problem solving, basketball, dancing and gaming."
+    }
+  ]
+}

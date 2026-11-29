@@ -1,0 +1,139 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+/* Tokens ---------------------------------------------------------------
+   Night map: ink blue with Lagos danfo yellow for anything that moves.
+   Day pages (the CV part): paper with the same ink. */
+:root {
+  --ink: #0f1b33;
+  --ink-2: #16274a;
+  --route: #2c4370;
+  --chalk: #eceff5;
+  --fog: #9aa8c3;
+  --danfo: #f4c430;
+  --live: #4cc38a;
+  --paper: #edeff3;
+  --paper-2: #e1e5ec;
+  --slate: #475672;
+
+  --bg: var(--ink);
+  --fg: var(--chalk);
+  --muted: var(--fog);
+
+  --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  /* 1.25 scale */
+  --t-sm: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.3rem;
+  --t-lg: 1.65rem;
+  --t-xl: clamp(2rem, 4.2vw, 3.25rem);
+  --t-2xl: clamp(2.6rem, 7vw, 5.5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 82rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--danfo); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--danfo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--danfo);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Section themes. Without script each section paints its own ground;
+   with motion on, the page colour glides between them instead. */
+[data-theme='day'] { background: var(--paper); color: var(--ink); --muted: var(--slate); --fg: var(--ink); }
+[data-theme='night'] { background: var(--ink); color: var(--chalk); }
+html.glide [data-theme] { background: transparent; color: inherit; }
+html.glide body.is-day { --bg: var(--paper); --fg: var(--ink); --muted: var(--slate); color-scheme: light; }
+
+/* Type ---------------------------------------------------------------- */
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 760; line-height: 1.02; letter-spacing: -0.01em; }
+h2 { font-size: var(--t-2xl); font-variation-settings: 'wdth' 82; text-wrap: balance; }
+h3 { font-size: var(--t-md); font-variation-settings: 'wdth' 100; line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+.lede { font-size: var(--t-md); line-height: 1.5; max-width: 36em; color: var(--muted); }
+
+/* Buttons ------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-weight: 650;
+  font-size: var(--t-base);
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-signal { background: var(--danfo); border-color: var(--danfo); color: var(--ink); }
+.btn-signal:hover { background: #ffd451; }
+.btn-ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.btn svg { width: 1.1em; height: 1.1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .btn:hover { transform: none; }
+}

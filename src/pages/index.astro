@@ -1,0 +1,458 @@
+---
+import Base from '../layouts/Base.astro';
+import SystemsMap from '../components/SystemsMap.astro';
+import cv from '../data/cv.json';
+
+const title = 'Samuel Ayomide Sholarin | AI Systems Engineer';
+const description =
+  'Samuel Ayomide Sholarin is an AI systems engineer and full-stack developer in Lagos, Nigeria. He builds the software a business runs on: ERPs, driver apps, payment systems, AI assistants and WhatsApp automation.';
+
+// How each project is shown. Screenshots for live products, small route diagrams for private ones.
+const media: Record<string, { img?: string; flow?: string[]; links?: { label: string; url: string }[] }> = {
+  'RetailFlow OS': { img: '/img/work/retailflow.webp' },
+  'Sabi Biz': { img: '/img/work/sabibiz.webp' },
+  'GoalFlow AI': { img: '/img/work/goalflow.webp' },
+  'Logistics CRM and WhatsApp automation': { flow: ['New lead', 'WhatsApp campaign', 'AI follow-up', 'Won back'] },
+  'Autonomous Cold Outreach Engine': { flow: ['Find leads', 'Research', 'Draft email', 'Follow up'] },
+  'AI Personal Assistant (Windows MCP)': { flow: ['You ask', 'Assistant', 'Files, apps, system'] },
+  'Client websites': {
+    img: '/img/work/aaandco.webp',
+    links: [
+      { label: 'aaandcoprofessionals.com', url: 'https://aaandcoprofessionals.com/' },
+      { label: 'crafex-website.vercel.app', url: 'https://crafex-website.vercel.app/' },
+    ],
+  },
+};
+const order = [
+  'RetailFlow OS', 'Sabi Biz', 'GoalFlow AI', 'Logistics CRM and WhatsApp automation',
+  'Autonomous Cold Outreach Engine', 'Client websites', 'AI Personal Assistant (Windows MCP)',
+];
+const projects = order
+  .map((name) => cv.projects.find((p) => p.name === name))
+  .filter((p): p is (typeof cv.projects)[number] => Boolean(p));
+
+const linkedin = cv.links.find((l) => l.url.includes('linkedin'))!;
+const github = cv.links.find((l) => l.url.includes('github'))!;
+const year = new Date().getFullYear();
+---
+<Base title={title} description={description}>
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero" data-theme="night">
+      <div class="wrap hero-grid">
+        <h1 class="name" aria-label={cv.name} data-name>
+          {['Samuel', 'Ayomide', 'Sholarin'].map((word, i) => (
+            <span class={`line l${i + 1}`} aria-hidden="true">
+              {[...word].map((c) => <span class:list={['ch', c === 'r' && 'ch-r']}>{c}</span>)}
+            </span>
+          ))}
+        </h1>
+        <figure class="portrait" data-portrait>
+          <img src="/img/samuel.webp" width="959" height="1400" alt="Samuel Sholarin standing on a Lagos street in a black kaftan and blue-tinted glasses." fetchpriority="high" />
+        </figure>
+        <div class="hero-copy">
+          <p class="claim" data-hero-in>I build the software a business runs on.</p>
+          <p class="hero-sub" data-hero-in>
+            ERPs, driver apps, payment systems, AI assistants and WhatsApp automation, from the database to
+            deployment. First Class in Computer Science, and a qualified accounting technician.
+          </p>
+          <div class="hero-actions" data-hero-in>
+            <a class="btn btn-signal" href="#systems">See how it fits together</a>
+            <a class="btn btn-ghost" href="/Samuel-Sholarin-CV.pdf" download>Download CV</a>
+          </div>
+        </div>
+        <p class="now" data-hero-in>
+          <span class="pulse" aria-hidden="true"></span>
+          Lead builder at Trucksoft. AI engineer at Ndara.ai and Pocketwise. Based in Lagos, working with teams anywhere.
+        </p>
+      </div>
+    </section>
+
+    <SystemsMap />
+
+    <!-- Work -->
+    <section id="work" class="work" data-theme="night" aria-labelledby="work-title">
+      <div class="wrap work-head">
+        <h2 id="work-title" data-reveal>Products and client work.</h2>
+        <p class="lede" data-reveal>
+          Over 20 systems, products and features shipped to production across logistics, retail, fintech and
+          professional services. Here are some you can open today.
+        </p>
+      </div>
+      <div class="reel" data-reel>
+        <ul class="track" data-track>
+          {projects.map((p) => {
+            const m = media[p.name] ?? {};
+            const links = m.links ?? (p.link ? [p.link] : []);
+            return (
+              <li class="card">
+                <div class:list={['card-media', m.flow && 'is-flow']}>
+                  {m.img ? (
+                    <img src={m.img} alt={`Home page of ${p.name}.`} width="1440" height="900" loading="lazy" decoding="async" />
+                  ) : (
+                    <ol class="flow" aria-label={`How ${p.name} works`}>
+                      {m.flow!.map((s) => <li>{s}</li>)}
+                    </ol>
+                  )}
+                </div>
+                <div class="card-body">
+                  <p class="card-tag">{p.tag}</p>
+                  <h3>{p.name}</h3>
+                  <p class="card-text">{p.text}</p>
+                  <p class="card-stack">{p.stack}</p>
+                  {links.length > 0 && (
+                    <p class="card-links">
+                      {links.map((l) => (
+                        <a href={l.url} target="_blank" rel="noopener">
+                          {l.label}<span class="sr-only"> (opens in a new tab)</span>
+                          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" /></svg>
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="path" class="path" data-theme="day" aria-labelledby="path-title">
+      <div class="wrap">
+        <h2 id="path-title" data-reveal>Where I’ve worked.</h2>
+        <ol class="timeline" data-timeline>
+          <span class="tl-line" aria-hidden="true"><span class="tl-fill" data-tl-fill></span></span>
+          {cv.experience.map((job) => {
+            const shown = job.bullets.slice(0, 3);
+            const more = job.bullets.slice(3);
+            return (
+              <li class="role">
+                <p class="role-dates">{job.dates}</p>
+                <div class="role-body">
+                  <h3>{job.title}</h3>
+                  <p class="role-org">{job.org}, {job.where}</p>
+                  <ul class="role-points">
+                    {shown.map((b) => <li>{b}</li>)}
+                  </ul>
+                  {more.length > 0 && (
+                    <details class="role-more">
+                      <summary>{more.length} more things I did here</summary>
+                      <ul class="role-points">
+                        {more.map((b) => <li>{b}</li>)}
+                      </ul>
+                    </details>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+          <li class="role role-earlier">
+            <p class="role-dates">Earlier</p>
+            <div class="role-body">
+              <ul class="earlier">
+                {cv.earlier.map((e) => <li><strong>{e.title}</strong>, {e.org} <span>{e.dates}</span></li>)}
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Toolkit -->
+    <section id="toolkit" class="toolkit" data-theme="day" aria-labelledby="toolkit-title">
+      <div class="wrap">
+        <h2 id="toolkit-title" data-reveal>What I work with.</h2>
+        <dl class="skills">
+          {cv.skills.map((s) => (
+            <div class="skill-row" data-reveal>
+              <dt>{s.group}</dt>
+              <dd>{s.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="ledger" data-reveal>
+          <p class="ledger-title">Engineer, and accounting technician.</p>
+          <p>
+            I passed every stage of the ICAN accounting technician exams. When I build for finance and
+            operations teams, I already know what a trial balance, a cash book and a profit and loss statement
+            need to show.
+          </p>
+        </div>
+
+        <div class="cols">
+          <div>
+            <h3>Education</h3>
+            <ul class="plain">
+              {cv.education.map((e) => <li><strong>{e.award}</strong><span>{e.school}, {e.year}</span></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <ul class="plain">
+              {cv.certifications.map((c) => <li><strong>{c.name}</strong><span>{c.issuer}, {c.date}</span></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Hackathons</h3>
+            <ul class="plain">
+              {cv.hackathons.map((h) => <li><strong>{h.name}</strong><span>{h.date}</span></li>)}
+            </ul>
+            <h3 class="mt">Teaching</h3>
+            <p class="small">{cv.additional.find((a) => a.label === 'Teaching')?.text}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact" data-theme="night" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" class="contact-title" data-reveal>Want something like this built?</h2>
+        <p class="lede" data-reveal>Email is the quickest way to reach me. I’m also on LinkedIn and GitHub.</p>
+        <div class="mail-row" data-reveal>
+          <a class="mail" href={`mailto:${cv.email}`}>{cv.email}</a>
+          <button type="button" class="copy" data-copy={cv.email}>
+            <span data-copy-label>Copy email</span>
+          </button>
+        </div>
+        <div class="contact-links" data-reveal>
+          <a class="btn btn-ghost" href={linkedin.url} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href={github.url} target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-signal" href="/Samuel-Sholarin-CV.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+      <footer class="wrap foot">
+        <p>© {year} {cv.name}. {cv.location}.</p>
+        <p>Business projects: <a href="https://www.sastech.com.ng/">Sastech Consults</a></p>
+      </footer>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* Hero ------------------------------------------------------------- */
+  .hero { min-height: 100svh; display: flex; align-items: center; padding-block: 6.5rem 3rem; overflow: hidden; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+    grid-template-areas: 'name photo' 'copy photo' 'now now';
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    row-gap: 2rem;
+    align-items: end;
+  }
+  .name {
+    grid-area: name;
+    position: relative; z-index: 2;
+    font-size: clamp(3.6rem, 12.5vw, 12.5rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'wdth' 100;
+    display: flex; flex-direction: column;
+  }
+  .line { display: block; white-space: nowrap; }
+  .l2 { padding-left: 0.55em; }
+  .l3 { color: var(--danfo); }
+  /* Anybody's r has a long arm that opens a hole before the next letter. */
+  .ch-r { margin-right: -0.12em; }
+  .ch { display: inline-block; font-variation-settings: 'wdth' var(--w, 100), 'wght' var(--wg, 800); will-change: font-variation-settings; }
+
+  .portrait {
+    grid-area: photo;
+    margin: 0;
+    position: relative;
+    align-self: stretch;
+    border-radius: 1.5rem 1.5rem 50% 50% / 1.5rem 1.5rem 30% 30%;
+    overflow: hidden;
+    background: var(--ink-2);
+    max-height: 78svh;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08); transition: filter 0.8s var(--ease); }
+  .portrait::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--ink); mix-blend-mode: lighten; opacity: 0.9;
+    transition: opacity 0.8s var(--ease);
+  }
+  .portrait:hover img { filter: none; }
+  .portrait:hover::after { opacity: 0; }
+
+  .hero-copy { grid-area: copy; display: grid; gap: 1.1rem; max-width: 40rem; }
+  .claim { font-family: var(--display); font-size: var(--t-xl); font-weight: 700; line-height: 1.05; font-variation-settings: 'wdth' 85; }
+  .hero-sub { color: var(--muted); font-size: var(--t-md); line-height: 1.5; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+  .now {
+    grid-area: now;
+    display: flex; align-items: center; gap: 0.7rem;
+    padding-top: 1.25rem; border-top: 1px solid var(--route);
+    color: var(--muted); font-size: var(--t-sm);
+  }
+  .pulse { position: relative; width: 0.6rem; height: 0.6rem; flex: none; border-radius: 50%; background: var(--live); }
+  .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--live); animation: ping 2.2s var(--ease) infinite; }
+  @keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3); opacity: 0; } }
+
+  @media (max-width: 820px) {
+    .hero { padding-top: 5.5rem; }
+    .hero-grid { grid-template-columns: 1fr 0.62fr; grid-template-areas: 'name name' 'copy photo' 'now now'; align-items: start; }
+    .name { font-size: clamp(3rem, 17vw, 7rem); }
+    .l2 { padding-left: 0.3em; }
+    .portrait { max-height: 46svh; aspect-ratio: 3 / 4.2; align-self: start; }
+  }
+  @media (max-width: 520px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: 'name' 'photo' 'copy' 'now'; }
+    .portrait { aspect-ratio: 4 / 4.4; max-height: 52svh; }
+    .now { align-items: flex-start; }
+    .pulse { margin-top: 0.45rem; }
+  }
+
+  /* Work ------------------------------------------------------------- */
+  .work { padding-block: clamp(5rem, 12vh, 9rem); overflow: hidden; }
+  .work-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 6vh, 4rem); }
+  .reel { padding-inline: var(--gutter); }
+  .track {
+    list-style: none; margin: 0 auto; padding: 0;
+    display: grid; gap: 1.5rem;
+    max-width: calc(var(--max) - 2 * var(--gutter));
+  }
+  :global(.reel.is-sideways) .track {
+    display: flex; gap: 2rem; max-width: none; width: max-content;
+    padding-left: max(0px, calc((100vw - var(--max)) / 2));
+  }
+  :global(.reel.is-sideways) .card { width: min(32rem, 40vw); flex: none; }
+  :global(.reel.is-sideways) .card-media { aspect-ratio: 16 / 9; }
+  @media (max-height: 820px) {
+    :global(.reel.is-sideways) .card-media { aspect-ratio: 2 / 1; }
+    :global(.reel.is-sideways) .card-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+  .card {
+    display: flex; flex-direction: column;
+    border-radius: 1.25rem; overflow: hidden;
+    background: var(--ink-2);
+    border: 1px solid color-mix(in srgb, var(--route) 80%, transparent);
+  }
+  .card-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--chalk); }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
+  .card:hover .card-media img { transform: scale(1.04); }
+  .card-media.is-flow { background: var(--ink); display: grid; place-items: center; padding: 1.5rem; }
+  .flow {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: center; row-gap: 1.2rem;
+  }
+  .flow li {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    width: 7.2rem; text-align: center; font-weight: 650; font-size: 0.92rem; color: var(--chalk);
+  }
+  .flow li::before {
+    content: ''; width: 1.2rem; height: 1.2rem; border-radius: 50%;
+    border: 3px solid var(--danfo); background: var(--ink); position: relative; z-index: 1;
+  }
+  .flow li + li::after {
+    content: ''; position: absolute; top: 0.55rem; right: 50%; width: 100%; height: 4px;
+    background: var(--danfo); opacity: 0.85;
+  }
+  .card-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .card-tag { color: var(--danfo); font-weight: 700; font-size: var(--t-sm); }
+  .card h3 { font-size: var(--t-lg); font-variation-settings: 'wdth' 88; }
+  .card-text { color: var(--muted); }
+  .card-stack { font-size: var(--t-sm); color: var(--fog); margin-top: auto; padding-top: 0.5rem; }
+  .card-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+  .card-links a { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 650; text-decoration-color: var(--danfo); text-underline-offset: 4px; }
+  .card-links svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: var(--danfo); stroke-width: 2; }
+  @media (min-width: 760px) {
+    .track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Experience (day) --------------------------------------------------- */
+  .path { padding-block: clamp(5rem, 12vh, 9rem) 3rem; }
+  .timeline { position: relative; list-style: none; margin: clamp(2.5rem, 6vh, 4rem) 0 0; padding: 0 0 0 2rem; }
+  .tl-line { position: absolute; left: 0.35rem; top: 0.5rem; bottom: 0.5rem; width: 3px; background: var(--paper-2); border-radius: 3px; }
+  .tl-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; border-radius: 3px; }
+  :global(html.moving) .tl-fill { transform: scaleY(0); }
+  .role {
+    position: relative;
+    display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 2rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--paper-2);
+  }
+  .role::before {
+    content: ''; position: absolute; left: calc(-2rem + 0.35rem - 0.45rem); top: 2.45rem;
+    width: 1.05rem; height: 1.05rem; border-radius: 50%;
+    background: var(--danfo); border: 3px solid var(--ink);
+  }
+  .role-dates { font-weight: 700; font-size: var(--t-sm); padding-top: 0.35rem; }
+  .role h3 { font-size: var(--t-lg); font-variation-settings: 'wdth' 90; }
+  .role-org { color: var(--slate); font-weight: 600; margin-top: 0.3rem; }
+  .role-points { margin: 0.9rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; max-width: 46em; }
+  .role-points li::marker { color: var(--slate); }
+  .role-more { margin-top: 0.6rem; }
+  .role-more summary {
+    cursor: pointer; font-weight: 650; display: inline-flex; gap: 0.4rem; align-items: center;
+    text-decoration: underline; text-decoration-color: var(--danfo); text-decoration-thickness: 2px; text-underline-offset: 5px;
+  }
+  .earlier { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .earlier span { color: var(--slate); }
+  @media (max-width: 680px) {
+    .role { grid-template-columns: 1fr; }
+    .role::before { top: 2.2rem; }
+  }
+
+  /* Toolkit (day) ------------------------------------------------------ */
+  .toolkit { padding-block: clamp(4rem, 10vh, 7rem); }
+  .skills { margin: clamp(2rem, 5vh, 3rem) 0 0; }
+  .skill-row {
+    display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.4rem 2rem;
+    padding-block: 1.05rem; border-top: 1px solid var(--paper-2);
+  }
+  .skill-row dt { font-weight: 750; }
+  .skill-row dd { margin: 0; color: var(--slate); max-width: 52em; }
+  .ledger {
+    margin-block: clamp(3rem, 7vh, 4.5rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 1.25rem;
+    background: var(--ink); color: var(--chalk);
+    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.5rem 3rem; align-items: center;
+  }
+  .ledger-title { font-family: var(--display); font-weight: 750; font-size: var(--t-xl); line-height: 1.05; font-variation-settings: 'wdth' 85; color: var(--danfo); }
+  .ledger p:last-child { color: var(--fog); font-size: var(--t-md); line-height: 1.5; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .cols h3 { font-size: var(--t-md); margin-bottom: 1rem; }
+  .cols h3.mt { margin-top: 2rem; }
+  .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+  .plain li { display: grid; gap: 0.1rem; line-height: 1.4; }
+  .plain span, .small { color: var(--slate); font-size: var(--t-sm); }
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .ledger { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .skill-row { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; }
+  }
+
+  /* Contact (night) ---------------------------------------------------- */
+  .contact { padding-top: clamp(6rem, 16vh, 11rem); }
+  .contact .wrap:first-child { display: grid; gap: 1.5rem; }
+  .contact-title { font-size: clamp(2.8rem, 9vw, 8rem); max-width: 16ch; font-variation-settings: 'wdth' 78; }
+  .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1rem; }
+  .mail {
+    font-family: var(--display); font-weight: 700; font-size: clamp(1.35rem, 3.6vw, 2.75rem);
+    font-variation-settings: 'wdth' 90; text-decoration: none; overflow-wrap: anywhere;
+    background: linear-gradient(var(--danfo), var(--danfo)) 0 100% / 100% 3px no-repeat;
+    padding-bottom: 0.15rem; transition: background-size 0.4s var(--ease), color 0.3s;
+  }
+  .mail:hover { color: var(--ink); background-size: 100% 100%; }
+  .copy {
+    min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--route); background: transparent; color: var(--fog); font-weight: 650;
+  }
+  .copy:hover { border-color: var(--chalk); color: var(--chalk); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+    margin-top: clamp(5rem, 12vh, 8rem); padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--route); color: var(--fog); font-size: var(--t-sm);
+  }
+  .foot a { color: var(--chalk); text-underline-offset: 3px; }
+</style>

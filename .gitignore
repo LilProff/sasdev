@@ -6,3 +6,5 @@ dist/
 scripts/.cv_public.html
 __pycache__/
 .DS_Store
+.taste-skill/
+shots/
